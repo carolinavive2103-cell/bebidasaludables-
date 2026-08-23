@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Web de Alta Conversión | Conversiones directas por WhatsApp</title>
+    <meta name="description" content="Transforma visitantes en clientes calificados mediante un proceso claro, propuesta de valor irresistible y atención directa por WhatsApp.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        },
+                        whatsapp: {
+                            light: '#25D366',
+                            DEFAULT: '#128C7E',
+                            dark: '#075E54'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            color: #111827;
+        }
+
+        /* Custom pulse animation for WhatsApp CTA */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .btn-whatsapp-pulse {
+            animation: pulse-ring 2.5s infinite;
+        }
+
+        /* Smooth accordion transitions */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-in-out, opacity 0.3s ease-in-out;
+            opacity: 0;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Modal backdrop effect */
+        .modal-backdrop {
+            background-color: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- SECCIÓN 1: HEADER -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo / Nombre del Negocio -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        N
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-gray-900 tracking-tight text-lg leading-tight">[Nombre Negocio]</span>
+                        <span class="text-xs text-gray-500 font-medium">Soluciones Estratégicas</span>
+                    </div>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#como-funciona" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Cómo funciona</a>
+                    <a href="#beneficios" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Beneficios</a>
+                    <a href="#casos" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Casos reales</a>
+                    <a href="#faq" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Preguntas frecuentes</a>
+                </nav>
+
+                <!-- Header CTA & Microcopy -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <div class="text-right hidden lg:block">
+                        <div class="flex items-center justify-end gap-1.5 text-xs text-emerald-600 font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            Respuesta &lt; 15 min
+                        </div>
+                        <span class="text-[11px] text-gray-400">Atención personalizada</span>
+                    </div>
+                    
+                    <button onclick="openWhatsAppModal()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                        </svg>
+                        <span>Hablar por WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Menú Desplegable Móvil -->
+            <div id="mobile-menu" class="hidden md:hidden pb-6 border-t border-gray-100 pt-4 space-y-3">
+                <a href="#como-funciona" class="block text-base font-medium text-gray-700 hover:text-brand-600 py-1">Cómo funciona</a>
+                <a href="#beneficios" class="block text-base font-medium text-gray-700 hover:text-brand-600 py-1">Beneficios</a>
+                <a href="#casos" class="block text-base font-medium text-gray-700 hover:text-brand-600 py-1">Casos reales</a>
+                <a href="#faq" class="block text-base font-medium text-gray-700 hover:text-brand-600 py-1">Preguntas frecuentes</a>
+                <div class="pt-2">
+                    <button onclick="openWhatsAppModal()" class="w-full flex items-center justify-center gap-2 bg-emerald-600 text-white font-semibold py-3 rounded-xl shadow-md">
+                        <span>Hablar por WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 2: HERO SECTION -->
+    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-gradient-to-b from-white via-emerald-50/30 to-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Columna Texto Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    
+                    <!-- Eyebrow Tag -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 text-emerald-800 text-xs sm:text-sm font-semibold border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>[Tipo de solución] para [Cliente ideal]</span>
+                    </div>
+
+                    <!-- Headline Principal -->
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-[1.15]">
+                        Deja de <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-rose-500">[Puntos de Dolor]</span> y consigue <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">[Resultado Deseado]</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Un enfoque estructurado diseñado específicamente para que <strong class="font-semibold text-gray-800">[Cliente Ideal]</strong> pueda alcanzar <strong class="font-semibold text-gray-800">[Resultado Clave]</strong>, sin <span class="underline decoration-amber-400 underline-offset-4">[Principal Frustración]</span>.
+                    </p>
+
+                    <!-- CTA Container -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="openWhatsAppModal()" class="btn-whatsapp-pulse w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-xl shadow-emerald-600/30 transition-all duration-200 transform hover:-translate-y-1">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                            </svg>
+                            <span>Hablar por WhatsApp</span>
+                        </button>
+
+                        <a href="#como-funciona" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-gray-700 hover:text-brand-600 font-semibold px-6 py-4 rounded-2xl border border-gray-200 hover:border-brand-500 bg-white transition-all">
+                            <span>Ver cómo funciona</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </a>
+                    </div>
+
+                    <!-- Microcopy under CTA -->
+                    <div class="pt-1 flex items-center justify-center lg:justify-start gap-2 text-xs text-gray-500 font-medium">
+                        <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span>💬 Atención inmediata sin compromiso · Respuesta rápida en menos de 15 min</span>
+                    </div>
+
+                </div>
+
+                <!-- Columna Visual Mockup Hero -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md bg-white p-4 sm:p-6 rounded-3xl shadow-2xl border border-gray-100/80">
+                        
+                        <!-- Top Bar Mockup -->
+                        <div class="flex items-center justify-between pb-4 border-b border-gray-100 mb-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                            </div>
+                            <span class="text-xs font-mono text-gray-400">conversion-flow.app</span>
+                        </div>
+
+                        <!-- Chat Simulation Card -->
+                        <div class="space-y-3 font-sans text-xs sm:text-sm">
+                            <!-- Incoming Message -->
+                            <div class="bg-gray-100 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] text-gray-800">
+                                <p class="font-semibold text-brand-700 text-xs mb-1">[Nombre Negocio]</p>
+                                <p>¡Hola! 👋 Gracias por contactar. ¿En qué podemos ayudarte hoy para alcanzar tu objetivo de <strong>[Resultado Deseado]</strong>?</p>
+                                <span class="text-[10px] text-gray-400 block text-right mt-1">10:42 AM</span>
+                            </div>
+
+                            <!-- Outgoing Message -->
+                            <div class="bg-emerald-600 text-white p-3.5 rounded-2xl rounded-tr-none max-w-[85%] ml-auto shadow-sm">
+                                <p>Hola, quiero dejar de perder tiempo con <strong>[Problema Principal]</strong> y conocer su propuesta.</p>
+                                <span class="text-[10px] text-emerald-200 block text-right mt-1">10:43 AM ✓✓</span>
+                            </div>
+
+                            <!-- System Status Box -->
+                            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-emerald-900 text-xs flex items-center gap-2.5">
+                                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                                <span>Diagnóstico rápido activo. Sin compromisos.</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Button inside Card -->
+                        <div class="mt-5 pt-3 border-t border-gray-100">
+                            <button onclick="openWhatsAppModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-center text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                                <span>Iniciar conversación directa</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: EL PROBLEMA -->
+    <section class="py-16 md:py-24 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
+                    El obstáculo actual
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 tracking-tight">
+                    ¿Te identificas con alguna de estas situaciones?
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg mt-3">
+                    Antes de llegar a nosotros, la mayoría de nuestros clientes enfrentaban los mismos problemas:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card Problema 1 -->
+                <div class="bg-gray-50 hover:bg-white p-6 rounded-2xl border border-gray-200/80 hover:border-red-200 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">Pérdida de tiempo probando opciones</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Sientes que trabajas el doble intentando resolver las cosas por tu cuenta sin una estructura clara ni guiada.
+                    </p>
+                </div>
+
+                <!-- Card Problema 2 -->
+                <div class="bg-gray-50 hover:bg-white p-6 rounded-2xl border border-gray-200/80 hover:border-red-200 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">Falta de certeza en el proceso</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        No saber exactamente qué paso dar después ni si el esfuerzo o la inversión realmente darán resultados.
+                    </p>
+                </div>
+
+                <!-- Card Problema 3 -->
+                <div class="bg-gray-50 hover:bg-white p-6 rounded-2xl border border-gray-200/80 hover:border-red-200 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">Soluciones genéricas e ineficaces</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Herramientas o plantillas enlatadas que no se adaptan a la realidad específica de tu negocio o situación.
+                    </p>
+                </div>
+
+                <!-- Card Problema 4 -->
+                <div class="bg-gray-50 hover:bg-white p-6 rounded-2xl border border-gray-200/80 hover:border-red-200 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">Sensación de estancamiento</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Intentar resolverlo una y otra vez sin lograr alcanzar el verdadero <strong class="font-medium text-gray-800">[Resultado Deseado]</strong>.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Conclusion Box -->
+            <div class="mt-12 bg-amber-50 border border-amber-200/80 rounded-2xl p-6 text-center max-w-3xl mx-auto">
+                <p class="text-amber-900 font-medium text-base sm:text-lg">
+                    💡 <strong>El problema no eres tú:</strong> es intentar resolver <span class="font-bold text-amber-950">[Problema Principal]</span> con métodos genéricos que no fueron diseñados para tu caso concreto.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: LA TRANSFORMACIÓN -->
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-100">
+                    La Metamorfosis
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 tracking-tight">
+                    El cambio que puedes experimentar
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg mt-3">
+                    Compara la frustración de la situación actual contra el control de nuestra solución:
+                </p>
+            </div>
+
+            <!-- Comparative Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
+                
+                <!-- Columna ANTES -->
+                <div class="bg-white p-8 rounded-3xl border border-red-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 bg-red-500 text-white font-bold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
+                        Antes (Situación Actual)
+                    </div>
+                    <div class="space-y-6 pt-4">
+                        <div class="flex items-start gap-3">
+                            <span class="text-red-500 text-xl font-bold">❌</span>
+                            <p class="text-gray-700 text-sm sm:text-base font-medium">Impulsado por el ensayo, la prueba y el error constante.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-red-500 text-xl font-bold">❌</span>
+                            <p class="text-gray-700 text-sm sm:text-base font-medium">Pérdida descontrolada de tiempo, dinero y recursos.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-red-500 text-xl font-bold">❌</span>
+                            <p class="text-gray-700 text-sm sm:text-base font-medium">Incertidumbre permanente sobre si se lograrán metas.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-red-500 text-xl font-bold">❌</span>
+                            <p class="text-gray-700 text-sm sm:text-base font-medium"><strong class="text-red-700">[Problema Específico del Cliente]</strong> afectando el crecimiento.</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-gray-100 text-center">
+                        <span class="text-xs text-red-600 font-semibold">Estado de fricción y baja conversión</span>
+                    </div>
+                </div>
+
+                <!-- Columna DESPUÉS -->
+                <div class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 bg-emerald-500 text-slate-950 font-bold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
+                        Después (Con Nuestra Solución)
+                    </div>
+                    <div class="space-y-6 pt-4">
+                        <div class="flex items-start gap-3">
+                            <span class="text-emerald-400 text-xl font-bold">✅</span>
+                            <p class="text-emerald-50 text-sm sm:text-base font-medium">Proceso probado, estructurado y paso a paso.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-emerald-400 text-xl font-bold">✅</span>
+                            <p class="text-emerald-50 text-sm sm:text-base font-medium">Implementación optimizada enfocada en el ahorro de tiempo.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-emerald-400 text-xl font-bold">✅</span>
+                            <p class="text-emerald-50 text-sm sm:text-base font-medium">Claridad absoluta sobre cada etapa y decisión tomada.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-emerald-400 text-xl font-bold">✅</span>
+                            <p class="text-emerald-50 text-sm sm:text-base font-medium"><strong class="text-emerald-300">[Resultado Específico Deseado]</strong> alcanzado de forma predecible.</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-emerald-800/80 text-center">
+                        <span class="text-xs text-emerald-300 font-semibold">Estado de claridad y máxima efectividad</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: LA SOLUCIÓN -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                    Nuestra propuesta
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 tracking-tight">
+                    Te presentamos <span class="text-brand-600">[Nombre del Producto/Servicio]</span>
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg mt-3">
+                    La solución estructurada diseñada para ayudarte a alcanzar <strong class="text-gray-900">[Resultado Principal]</strong> de forma clara y sin fricción.
+                </p>
+            </div>
+
+            <!-- Logic: Feature -> Benefit -> Impact Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Block 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200/80 hover:border-brand-500 transition-all duration-300 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-lg mb-4">01</div>
+                        <h3 class="font-bold text-gray-900 text-xl">Estructura Personalizada</h3>
+                        <p class="text-xs text-brand-700 font-semibold uppercase tracking-wider mt-1">Característica Clave</p>
+                        <p class="text-gray-600 text-sm mt-3 leading-relaxed">
+                            Diseñamos un flujo paso a paso adaptado a las metas específicas de tu caso sin recetas genéricas.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200 space-y-2">
+                        <p class="text-xs text-gray-700"><strong class="text-brand-700">Beneficio:</strong> Sabes exactamente qué hacer en cada fase.</p>
+                        <p class="text-xs text-gray-700"><strong class="text-brand-700">Impacto:</strong> Elimina dudas y ahorra semanas de ensayo y error.</p>
+                    </div>
+                </div>
+
+                <!-- Block 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200/80 hover:border-brand-500 transition-all duration-300 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-lg mb-4">02</div>
+                        <h3 class="font-bold text-gray-900 text-xl">Acompañamiento Experto</h3>
+                        <p class="text-xs text-brand-700 font-semibold uppercase tracking-wider mt-1">Soporte Continuo</p>
+                        <p class="text-gray-600 text-sm mt-3 leading-relaxed">
+                            Respaldo técnico directo para resolver dudas y ajustar el plan sobre la marcha.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200 space-y-2">
+                        <p class="text-xs text-gray-700"><strong class="text-brand-700">Beneficio:</strong> Cuentas con un equipo que guía tus decisiones.</p>
+                        <p class="text-xs text-gray-700"><strong class="text-brand-700">Impacto:</strong> Reduces radicalmente el riesgo de cometer errores costosos.</p>
+                    </div>
+                </div>
+
+                <!-- Block 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200/80 hover:border-brand-500 transition-all duration-300 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-lg mb-4">03</div>
+                        <h3 class="font-bold text-gray-900 text-xl">Enfoque en Conversión</h3>
+                        <p class="text-xs text-brand-700 font-semibold uppercase tracking-wider mt-1">Orientación a Resultados</p>
+                        <p class="text-gray-600 text-sm mt-3 leading-relaxed">
+                            Cada elemento implementado cumple una función comercial clara sin adornos innecesarios.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200 space-y-2">
+                        <p class="text-xs text-gray-700"><strong class="text-brand-700">Beneficio:</strong> Inversión optimizada directamente para retornar valor.</p>
+                        <p class="text-xs text-gray-700"><strong class="text-brand-700">Impacto:</strong> Alcanzas <strong class="text-gray-900">[Resultado Deseado]</strong> en menor tiempo.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 6: CÓMO FUNCIONA -->
+    <section id="como-funciona" class="py-16 md:py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950 px-3 py-1 rounded-full border border-emerald-800">
+                    Proceso Paso a Paso
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-3 tracking-tight">
+                    Un proceso sencillo de 4 pasos hacia tu resultado
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg mt-3">
+                    Sin complicaciones ni formularios extensos. Así es como avanzamos juntos:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                
+                <!-- Step 1 -->
+                <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700 relative flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl flex items-center justify-center mb-4">01</div>
+                        <h3 class="font-bold text-white text-lg mb-2">Primer Contacto</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Haces clic en "Hablar por WhatsApp" y nos cuentas brevemente cuál es tu situación actual.
+                        </p>
+                    </div>
+                    <span class="text-xs text-emerald-400 mt-6 block font-medium">Tiempo estim: 2 min</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700 relative flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl flex items-center justify-center mb-4">02</div>
+                        <h3 class="font-bold text-white text-lg mb-2">Diagnóstico Rápido</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Analizamos tu caso puntual para determinar si nuestra solución se ajusta a tus metas.
+                        </p>
+                    </div>
+                    <span class="text-xs text-emerald-400 mt-6 block font-medium">Evaluación sincera</span>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700 relative flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl flex items-center justify-center mb-4">03</div>
+                        <h3 class="font-bold text-white text-lg mb-2">Plan de Acción</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Te presentamos la propuesta precisa con los pasos y condiciones claras adaptadas a ti.
+                        </p>
+                    </div>
+                    <span class="text-xs text-emerald-400 mt-6 block font-medium">Sin cobros ocultos</span>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700 relative flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl flex items-center justify-center mb-4">04</div>
+                        <h3 class="font-bold text-white text-lg mb-2">Ejecución y Resultado</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Ponemos en marcha la estrategia para que logres <strong class="text-white">[Resultado Deseado]</strong>.
+                        </p>
+                    </div>
+                    <span class="text-xs text-emerald-400 mt-6 block font-medium">Transformación activa</span>
+                </div>
+
+            </div>
+
+            <!-- Intermediate CTA -->
+            <div class="mt-12 text-center">
+                <button onclick="openWhatsAppModal()" class="inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base px-8 py-4 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                    <span>Iniciar el Paso 1 por WhatsApp</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 7: BENEFICIOS PRINCIPALES -->
+    <section id="beneficios" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-100">
+                    Lo que obtienes
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 tracking-tight">
+                    Lo que ganas al trabajar con nosotros
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Benefit 1 -->
+                <div class="bg-gradient-to-b from-emerald-50/50 to-white p-8 rounded-3xl border border-emerald-100 shadow-sm space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md shadow-emerald-600/20">
+                        01
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Ahorras Tiempo Valioso</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Obtienes una solución estructurada desde el día uno, evitando tener que investigar, fallar o descubrir todo por tu cuenta.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-gradient-to-b from-emerald-50/50 to-white p-8 rounded-3xl border border-emerald-100 shadow-sm space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md shadow-emerald-600/20">
+                        02
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Consigues Mejores Resultados</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Utilizas un proceso optimizado pensado específicamente para alcanzar tu objetivo de forma eficiente y predecible.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-gradient-to-b from-emerald-50/50 to-white p-8 rounded-3xl border border-emerald-100 shadow-sm space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md shadow-emerald-600/20">
+                        03
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Ganas Claridad y Confianza</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Sabes perfectamente qué hacer, cómo hacerlo y cuáles son los siguientes pasos sin la parálisis de la incertidumbre.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 8: DIFERENCIACIÓN -->
+    <section class="py-16 md:py-24 bg-gray-50 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-gray-100 p-8 sm:p-12">
+                
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-100">
+                        Por qué elegirnos
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">
+                        No nos posicionamos como "una opción más"
+                    </h2>
+                    <p class="text-gray-600 text-sm sm:text-base mt-2">
+                        Nuestro principal diferenciador es <strong class="text-gray-900">[Diferenciador Principal]</strong>.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Otras alternativas -->
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                        <h3 class="font-bold text-gray-800 text-lg mb-4 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                            Otras Alternativas
+                        </h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold">✕</span> Promesas genéricas sin fundamento real.
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold">✕</span> Procesos lentos y burocracia excesiva.
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold">✕</span> Falta de atención personalizada o comunicación fría.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Nuestra propuesta -->
+                    <div class="bg-emerald-50/80 p-6 rounded-2xl border border-emerald-200">
+                        <h3 class="font-bold text-emerald-950 text-lg mb-4 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            Nuestra Propuesta
+                        </h3>
+                        <ul class="space-y-3 text-sm text-emerald-900">
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-bold">✓</span> <strong class="font-semibold">[Explicación del mecanismo diferenciador]</strong>.
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-bold">✓</span> Agilidad orientada 100% a la ejecución directa.
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-bold">✓</span> Atención directa por WhatsApp orientada a <strong class="font-semibold">[Resultado Deseado]</strong>.
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 9: PRUEBA SOCIAL / CASO DE ÉXITO -->
+    <section id="casos" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-100">
+                    Demostración Real
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 tracking-tight">
+                    Casos reales, transformaciones reales
+                </h2>
+            </div>
+
+            <!-- Case Study Card -->
+            <div class="bg-gradient-to-r from-gray-900 to-slate-800 rounded-3xl p-8 sm:p-12 text-white max-w-4xl mx-auto shadow-2xl relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-block bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold text-xs px-3 py-1 rounded-full">
+                            Caso de Éxito Destacado
+                        </div>
+                        <blockquote class="text-lg sm:text-xl font-medium text-slate-100 italic">
+                            "[Testimonio textual del cliente sobre la velocidad de respuesta, claridad del servicio y el logro del resultado deseado / PLACEHOLDER]"
+                        </blockquote>
+                        <div>
+                            <div class="font-bold text-white text-base">[Nombre del Cliente / Caso Real]</div>
+                            <div class="text-xs text-slate-400">Cliente verificado · [Industria o Segmento]</div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics / Before & After Badge -->
+                    <div class="lg:col-span-4 bg-slate-800/80 p-6 rounded-2xl border border-slate-700 space-y-3">
+                        <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Transformación</div>
+                        <div class="border-b border-slate-700 pb-2">
+                            <span class="text-xs text-red-400 block font-medium">SITUACIÓN INICIAL</span>
+                            <span class="text-sm text-slate-200">[Situación inicial o problema previo / PLACEHOLDER]</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-400 block font-medium">RESULTADO OBTENIDO</span>
+                            <span class="text-sm font-bold text-white">[Resultado concreto alcanzado / PLACEHOLDER]</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 10: PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="py-16 md:py-24 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-100">
+                    Dudas resueltas
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 tracking-tight">
+                    Preguntas Frecuentes
+                </h2>
+                <p class="text-gray-600 text-base mt-2">Todo lo que necesitas saber antes de escribirnos</p>
+            </div>
+
+            <!-- Accordion Container -->
+            <div class="space-y-4">
+                
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all shadow-sm">
+                    <button class="faq-header w-full p-6 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-gray-900 text-base sm:text-lg">¿Esta solución es adecuada para mi caso?</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 text-sm text-gray-600 leading-relaxed">
+                        Está diseñada específicamente para <strong class="text-gray-800">[Cliente Ideal]</strong>. Si tu objetivo principal es alcanzar <strong class="text-gray-800">[Resultado Deseado]</strong>, te servirá perfectamente. Cuéntanos tu caso brevemente por WhatsApp y lo evaluamos juntos en minutos.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all shadow-sm">
+                    <button class="faq-header w-full p-6 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-gray-900 text-base sm:text-lg">¿Cuánto tiempo se tarda en ver resultados?</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 text-sm text-gray-600 leading-relaxed">
+                        El proceso está optimizado para evitar demoras innecesarias. Dependiendo de la complejidad de tu proyecto, los primeros avances suelen ser visibles desde las primeras etapas de ejecución.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all shadow-sm">
+                    <button class="faq-header w-full p-6 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-gray-900 text-base sm:text-lg">¿Qué necesito para empezar?</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 text-sm text-gray-600 leading-relaxed">
+                        Solo necesitas tener claro cuál es tu objetivo actual y enviarnos un mensaje por WhatsApp. Nosotros nos encargaremos de hacer las preguntas adecuadas para guiarte sin complicaciones.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all shadow-sm">
+                    <button class="faq-header w-full p-6 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-gray-900 text-base sm:text-lg">¿Cómo se cotiza o cuál es el valor?</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 text-sm text-gray-600 leading-relaxed">
+                        Evaluamos lo que realmente necesitas en una breve conversación por WhatsApp para ofrecerte una cotización justa a medida, sin cobros ocultos ni paquetes innecesarios.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all shadow-sm">
+                    <button class="faq-header w-full p-6 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-gray-900 text-base sm:text-lg">¿Qué ocurre inmediatamente después de escribir por WhatsApp?</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 text-sm text-gray-600 leading-relaxed">
+                        Revisaremos tu mensaje, responderemos tus dudas puntuales y te diremos con total honestidad si somos la solución adecuada para ti y cuál es el siguiente paso sugerido.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 11: PRECIO / CONSULTA -->
+    <section class="py-16 md:py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100 rounded-3xl p-8 sm:p-12 border border-emerald-200/80 text-center relative overflow-hidden">
+                <div class="max-w-2xl mx-auto space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-white px-3.5 py-1 rounded-full border border-emerald-200">
+                        Propuesta a Medida
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">
+                        Cada caso tiene particularidades únicas
+                    </h2>
+                    <p class="text-gray-700 text-sm sm:text-base">
+                        Cuéntanos qué necesitas y te recomendaremos la opción más adecuada para tu presupuesto y metas, sin venderte extras que no requieres.
+                    </p>
+
+                    <div class="pt-4">
+                        <button onclick="openWhatsAppModal()" class="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                            <span>Consultar mi caso por WhatsApp</span>
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-gray-500 font-medium pt-2">
+                        🔒 Sin compromisos ni presión comercial. Respuesta personalizada.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 12: CTA FINAL -->
+    <section class="py-20 md:py-28 bg-slate-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-900/30 via-transparent to-teal-900/30"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+            
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight">
+                <span class="text-emerald-400">[Resultado Deseado]</span> puede empezar hoy mismo con una conversación
+            </h2>
+
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+                No sigas postergando la solución a <span class="text-slate-100 font-medium">[Problema Principal]</span>. Escríbenos ahora y te ayudaremos a identificar el mejor camino para tu caso.
+            </p>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openWhatsAppModal()" class="btn-whatsapp-pulse w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-lg px-9 py-4 rounded-2xl shadow-xl transition-all transform hover:-translate-y-1">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                    <span>Hablar por WhatsApp</span>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-center gap-6 text-xs text-slate-400 pt-2 font-medium">
+                <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Atención directa</span>
+                <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Respuesta rápida</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 13: FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">N</div>
+                    <span class="font-bold text-white text-base">[Nombre del Negocio]</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+                    <a href="#como-funciona" class="hover:text-white transition-colors">Cómo funciona</a>
+                    <a href="#beneficios" class="hover:text-white transition-colors">Beneficios</a>
+                    <a href="#faq" class="hover:text-white transition-colors">Preguntas frecuentes</a>
+                    <a href="#" onclick="alert('Página de Política de Privacidad de prueba.')" class="hover:text-white transition-colors">Política de Privacidad</a>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 [Nombre del Negocio]. Todos los derechos reservados.</p>
+                <p>Diseñado para Máxima Conversión vía WhatsApp.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Sticky CTA (Mobile/Desktop) -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="openWhatsAppModal()" class="btn-whatsapp-pulse bg-emerald-500 hover:bg-emerald-600 text-white p-4 rounded-full shadow-2xl flex items-center justify-center transform hover:scale-110 transition-all">
+            <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- WhatsApp Action Modal (Simulador / Enlace) -->
+    <div id="whatsapp-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 relative animate-fade-in">
+            <button onclick="closeWhatsAppModal()" class="absolute top-5 right-5 text-gray-400 hover:text-gray-700 p-1 rounded-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-lg">Conectar por WhatsApp</h3>
+                    <p class="text-xs text-gray-500">Respuesta habitual en &lt; 15 min</p>
+                </div>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl text-xs space-y-2 text-emerald-900">
+                <p class="font-semibold text-emerald-950">Mensaje predeterminado listo:</p>
+                <div class="bg-white p-3 rounded-xl border border-emerald-200 text-gray-700 italic" id="modal-msg">
+                    "Hola [Nombre del Negocio], vi su página web y me gustaría recibir información sobre su servicio para mi caso."
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <a id="wa-link-btn" href="https://wa.me/?text=Hola%20%5BNombre%20del%20Negocio%5D%2C%20vi%20su%20p%C3%A1gina%20web%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl text-sm transition-colors shadow-md">
+                    <span>Abrir en WhatsApp</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <button onclick="copyMsgToClipboard()" class="w-full text-center text-xs font-semibold text-gray-600 hover:text-gray-900 py-2 border border-gray-200 rounded-xl hover:bg-gray-50">
+                    📋 Copiar texto del mensaje
+                </button>
+            </div>
+            
+            <div id="toast-copied" class="hidden text-center text-xs text-emerald-600 font-bold bg-emerald-100 p-2 rounded-lg">
+                ¡Texto copiado al portapapeles!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Interactive Accordion FAQ
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const header = item.querySelector('.faq-header');
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // WhatsApp Modal Logic
+        const waModal = document.getElementById('whatsapp-modal');
+
+        function openWhatsAppModal() {
+            waModal.classList.remove('hidden');
+        }
+
+        function closeWhatsAppModal() {
+            waModal.classList.add('hidden');
+        }
+
+        // Close modal on click outside
+        waModal.addEventListener('click', (e) => {
+            if (e.target === waModal) {
+                closeWhatsAppModal();
+            }
+        });
+
+        // Copy text helper
+        function copyMsgToClipboard() {
+            const msgText = "Hola [Nombre del Negocio], vi su página web y me gustaría recibir información sobre su servicio para mi caso.";
+            
+            // Fallback strategy for iframe compliance
+            const tempInput = document.createElement('textarea');
+            tempInput.value = msgText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast-copied');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
